@@ -1,0 +1,10 @@
+Designator,Mid X,Mid Y,Layer,Rotation
+U1,22.000mm,17.500mm,Top,0
+R_F,22.000mm,24.500mm,Top,0
+C_F,22.000mm,28.000mm,Top,0
+R_OUT,30.000mm,16.865mm,Top,0
+R_B1,27.000mm,9.500mm,Top,0
+R_B2,21.000mm,9.500mm,Top,0
+C_REF,15.000mm,9.500mm,Top,0
+C_DEC1,29.800mm,22.800mm,Top,90
+C_DEC2,33.200mm,22.800mm,Top,90

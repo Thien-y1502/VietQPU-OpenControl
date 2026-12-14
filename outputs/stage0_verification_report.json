@@ -1,0 +1,29 @@
+{
+  "project": "VinQPU",
+  "stage": "Stage 0 Verification",
+  "hardware_executed": false,
+  "constants": {
+    "d_zero_field_mhz": 2870.0,
+    "gamma_nv_mhz_per_g": 2.803167935802108
+  },
+  "stage1_cad_scad": "hardware/cad/vinqpu_g1_enclosure.scad",
+  "stage1_pcb_spec": "hardware/cad/omega_antenna_pcb_spec.json",
+  "zeeman_b25_transitions_mhz": [
+    2799.9047501773966,
+    2940.0952498226034
+  ],
+  "rabi_pi_pulse_ns": 50.0,
+  "ramsey_p0_at_4us": 0.5000039978646104,
+  "echo_p0_at_4us": 0.8387003909735639,
+  "lockin_true_contrast_pct": 2.0,
+  "lockin_recovered_contrast_pct": 1.9428,
+  "lockin_snr_db": 28.5,
+  "hal_hadamard_p0": 0.5239,
+  "hal_virtual_z_return_p0": 0.8798,
+  "figures": {
+    "physics_twin_pdf": "outputs/fig1_vinqpu_stage0_physics_twin.pdf",
+    "physics_twin_png": "outputs/fig1_vinqpu_stage0_physics_twin.png",
+    "architecture_pdf": "outputs/fig2_vinqpu_architecture_schematic.pdf",
+    "architecture_png": "outputs/fig2_vinqpu_architecture_schematic.png"
+  }
+}

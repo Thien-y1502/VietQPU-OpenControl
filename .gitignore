@@ -1,0 +1,33 @@
+# ==============================================================================
+# VinQPU-OpenControl — Strict Public GitHub Safety .gitignore
+# Prevents internal grant drafts, governance prompts, and private strategy files
+# from EVER being accidentally committed to a public GitHub repository.
+# ==============================================================================
+
+# Private grant application drafts & internal funding/residency strategy
+grants/
+AGENTS.md
+docs/01_VINQPU_MASTER_ARCHITECTURE.md
+docs/02_FUNDING_LADDER_ZERO_OOP.md
+docs/03_STAGE1_RFQ_AND_BOM_HCMC.md
+
+# Local secrets, credentials, quotes & vendor invoices
+*.env
+.env*
+*.key
+*.pem
+quotes/
+invoices/
+private/
+
+# Python / pytest / OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db

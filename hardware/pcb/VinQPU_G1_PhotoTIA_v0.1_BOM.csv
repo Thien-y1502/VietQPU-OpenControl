@@ -1,0 +1,12 @@
+Designator,Comment,Footprint,Quantity,Manufacturer,Notes
+U1,OPA350UA (alt: OPA380AID),SOIC-8,1,TI,Single-supply low-noise CMOS TIA op-amp (5V)
+D1,BPW34,DIP-2_5.08mm (THT),1,Vishay,Silicon PIN Photodiode (install manually/THT)
+R_F,470k 1% 0805,0805,1,YAGEO,Transimpedance feedback resistor (Vout=0.5V+Iph*470k)
+C_F,3.3pF C0G/NP0 50V 0805,0805,1,Murata,Feedback compensation cap (f_-3dB ~ 103 kHz)
+R_OUT,100R 1% 0805,0805,1,YAGEO,Cable capacitive-load isolation resistor
+R_B1,91k 1% 0805,0805,1,YAGEO,Vref (+0.5V) bias divider upper resistor
+R_B2,10k 1% 0805,0805,1,YAGEO,Vref (+0.5V) bias divider lower resistor
+C_REF,10uF X7R 16V 0805,0805,1,Samsung,Vref low-noise bypass capacitor
+C_DEC1,100nF X7R 50V 0805,0805,1,Samsung,Op-amp V+ high-frequency decoupling
+C_DEC2,10uF X7R 16V 0805,0805,1,Samsung,Op-amp V+ bulk decoupling
+J1,Header 1x3 2.54mm,HDR-3_2.54mm (THT),1,Generic,"Pin1=+5V, Pin2=V_OUT, Pin3=GND"

@@ -1,0 +1,20 @@
+{
+  "board_name": "VinQPU-G1-OmegaAntenna-v0.1",
+  "board_size_mm": [
+    40.0,
+    30.0
+  ],
+  "layers": 2,
+  "substrate": "FR4 TG155 (upgrade option: Rogers RO4350B for Stage 2)",
+  "substrate_thickness_mm": 0.8,
+  "dielectric_constant_er": 4.4,
+  "copper_weight_oz": 1.0,
+  "feed_microstrip_width_mm": 1.541,
+  "calculated_z0_ohms": 50.0,
+  "center_freq_ghz": 2.87,
+  "omega_loop_inner_diameter_mm": 1.8,
+  "omega_loop_trace_width_mm": 0.4,
+  "diamond_placement_zone": "Centered inside 1.8 mm Omega loop (optical through-hole 1.0 mm beneath diamond optional)",
+  "connectors": "2x Edge-launch SMA Female 50-Ohm (Port 1: RF IN, Port 2: 50-Ohm 2W termination load)",
+  "acceptance_criterion": "VNA S11 <= -10 dB across 2.80 - 2.95 GHz with Port 2 terminated in 50 Ohm"
+}
