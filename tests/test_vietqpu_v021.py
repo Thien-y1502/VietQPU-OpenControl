@@ -1,4 +1,4 @@
-"""Verification tests for VinQPU v0.2.1 Zero-Rework RF Pi-Match, Non-Magnetic OSP PCB & Epi-Dichroic Optics."""
+"""Verification tests for VietQPU v0.2.1 Zero-Rework RF Pi-Match, Non-Magnetic OSP PCB & Epi-Dichroic Optics."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from vinqpu.rf_em_verifier import (
+from vietqpu.rf_em_verifier import (
     compute_epi_dichroic_optical_budget,
     compute_omega_loop_inductance_nh,
     simulate_antenna_s11_sweep,
@@ -65,7 +65,7 @@ def test_epi_dichroic_optical_budget_od8_and_stage3_scalable() -> None:
 
 def test_v021_gerber_archive_non_magnetic_osp_and_cad_coaxial_spec() -> None:
     """Verify v0.2.1 4L Gerber ZIP layers, NO-ENIG/OSP fab instruction, and exact CAD coaxial alignment."""
-    zpath = ROOT / "hardware" / "pcb" / "VinQPU_G1_OmegaAntenna_v0.2.1_4L_PiMatch_OSP_Gerber.zip"
+    zpath = ROOT / "hardware" / "pcb" / "VietQPU_G1_OmegaAntenna_v0.2.1_4L_PiMatch_OSP_Gerber.zip"
     assert zpath.is_file(), "Missing v0.2.1 4L Pi-Match OSP Gerber ZIP"
     required = {".GTL", ".GL2", ".GL3", ".GBL", ".GTS", ".GBS", ".GTO", ".GKO", ".DRL"}
     with zipfile.ZipFile(zpath, "r") as zf:
@@ -78,7 +78,7 @@ def test_v021_gerber_archive_non_magnetic_osp_and_cad_coaxial_spec() -> None:
         assert "OSP" in fab_txt
         assert "0.82 pF" in fab_txt
 
-    spec_path = ROOT / "hardware" / "cad" / "vinqpu_v021_verified_engineering_spec.json"
+    spec_path = ROOT / "hardware" / "cad" / "vietqpu_v021_verified_engineering_spec.json"
     assert spec_path.is_file()
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     # Verify diamond center on PCB (u=22.0, v=15.35) aligns EXACTLY to optical axis (x=65.0, z=32.0)

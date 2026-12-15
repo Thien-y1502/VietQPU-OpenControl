@@ -1,4 +1,4 @@
-"""VinQPU Stage 0 End-to-End Verification & Publication-Grade Figure Generator.
+"""VietQPU Stage 0 End-to-End Verification & Publication-Grade Figure Generator.
 
 Runs exact Lindblad Digital Twin benchmarks, software Lock-In DSP recovery,
 OpenQASM QPU-HAL tests, generates Stage 1 CAD/PCB artifacts, saves full raw
@@ -23,17 +23,17 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
-from hardware.cad.vinqpu_g1_enclosure import write_stage1_hardware_artifacts
-from vinqpu.constants import D_ZERO_FIELD_MHZ, GAMMA_NV_MHZ_PER_G, NV_CRYSTAL_AXES
-from vinqpu.lockin_dsp import demodulate_lockin, synthesize_noisy_photodiode_stream
-from vinqpu.nv_physics_twin import (
+from hardware.cad.vietqpu_g1_enclosure import write_stage1_hardware_artifacts
+from vietqpu.constants import D_ZERO_FIELD_MHZ, GAMMA_NV_MHZ_PER_G, NV_CRYSTAL_AXES
+from vietqpu.lockin_dsp import demodulate_lockin, synthesize_noisy_photodiode_stream
+from vietqpu.nv_physics_twin import (
     NVParameters,
     simulate_cw_odmr,
     simulate_hahn_echo,
     simulate_rabi,
     simulate_ramsey,
 )
-from vinqpu.qpu_hal import DigitalTwinDriver, HardwareCalibration, VinQPUHAL
+from vietqpu.qpu_hal import DigitalTwinDriver, HardwareCalibration, VietQPUHAL
 
 # Okabe-Ito colorblind-safe editorial palette
 C_BLUE = "#0072B2"
@@ -76,7 +76,7 @@ def plot_physics_twin_dashboard(out_dir: Path, data: dict[str, Any]) -> tuple[Pa
     _apply_pub_style()
     fig, axes = plt.subplots(2, 2, figsize=(10.4, 7.2), layout="constrained")
     fig.suptitle(
-        "VinQPU Stage 0 — Exact NV-Center Digital Twin & Lock-In DSP Verification (Simulated, hardware_executed=false)",
+        "VietQPU Stage 0 — Exact NV-Center Digital Twin & Lock-In DSP Verification (Simulated, hardware_executed=false)",
         fontsize=11.0,
         fontweight="bold",
         color="#0F172A",
@@ -182,8 +182,8 @@ def plot_physics_twin_dashboard(out_dir: Path, data: dict[str, Any]) -> tuple[Pa
     ax.set_ylim(-100.0, -10.0)
     ax.grid(True, alpha=0.22, lw=0.6)
 
-    pdf_path = out_dir / "fig1_vinqpu_stage0_physics_twin.pdf"
-    png_path = out_dir / "fig1_vinqpu_stage0_physics_twin.png"
+    pdf_path = out_dir / "fig1_vietqpu_stage0_physics_twin.pdf"
+    png_path = out_dir / "fig1_vietqpu_stage0_physics_twin.png"
     fig.savefig(pdf_path)
     fig.savefig(png_path, dpi=300)
     plt.close(fig)
@@ -214,7 +214,7 @@ def plot_architecture_schematic(out_dir: Path) -> tuple[Path, Path]:
 
     ax.text(
         50, 55.6,
-        "VinQPU — Fabless Room-Temperature Diamond NV-Center QPU Architecture (Conceptual)",
+        "VietQPU — Fabless Room-Temperature Diamond NV-Center QPU Architecture (Conceptual)",
         ha="center", va="center", fontsize=12.0, fontweight="bold", color="#0F172A",
     )
     ax.text(
@@ -253,12 +253,12 @@ def plot_architecture_schematic(out_dir: Path) -> tuple[Path, Path]:
     ax.text(35.0, 34.4, r"$\mathrm{NV}^-$ Diamond + $\Omega$ PCB" + "\n" + r"2.870 GHz  |  $B_0$ Magnet",
             ha="center", va="center", fontsize=7.6, fontweight="bold", color="#1E3A8A")
 
-    # Red fluorescence downward beam through RG645 filter to BPW34 TIA
+    # Red fluorescence downward beam through Dichroic 567 nm + Dielectric LP650 OD6 filter to BPW34 TIA
     _draw_ortho_arrow(ax, [(35.0, 32.5), (35.0, 26.8)], color=C_VERMILION, lw=2.2)
-    # RG645 Optical Filter bar glyph
-    filt = Rectangle((29.5, 24.4), 11.0, 2.2, fc="#FEE2E2", ec=C_VERMILION, lw=1.2)
+    # Dichroic + Dielectric LP650 Optical Filter bar glyph (OD 8.87 green rejection)
+    filt = Rectangle((28.0, 24.4), 14.0, 2.2, fc="#FEE2E2", ec=C_VERMILION, lw=1.2)
     ax.add_patch(filt)
-    ax.text(35.0, 25.5, "RG645 Red Filter (>650 nm)", ha="center", va="center", fontsize=7.0, color="#991B1B", fontweight="bold")
+    ax.text(35.0, 25.5, "567 Dichroic + LP650 (OD8.87)", ha="center", va="center", fontsize=6.6, color="#991B1B", fontweight="bold")
     _draw_ortho_arrow(ax, [(35.0, 24.4), (35.0, 19.6)], color=C_VERMILION, lw=2.0)
 
     # Photodiode TIA Box
@@ -362,8 +362,8 @@ def plot_architecture_schematic(out_dir: Path) -> tuple[Path, Path]:
     _draw_ortho_arrow(ax, [(71.3, 17.5), (79.8, 17.5)], color=C_AMBER, lw=1.5)
     _draw_ortho_arrow(ax, [(87.9, 25.7), (87.9, 30.8)], color=C_SLATE, lw=1.3)
 
-    pdf_path = out_dir / "fig2_vinqpu_architecture_schematic.pdf"
-    png_path = out_dir / "fig2_vinqpu_architecture_schematic.png"
+    pdf_path = out_dir / "fig2_vietqpu_architecture_schematic.pdf"
+    png_path = out_dir / "fig2_vietqpu_architecture_schematic.png"
     fig.savefig(pdf_path)
     fig.savefig(png_path, dpi=300)
     plt.close(fig)
@@ -419,7 +419,7 @@ def main() -> None:
 
     # 4. Run QPU-HAL OpenQASM benchmarks
     cal = HardwareCalibration(rabi_freq_mhz=10.0, tick_ns=8.0)
-    hal = VinQPUHAL(driver=DigitalTwinDriver(params=params, dt_us=0.002), calibration=cal)
+    hal = VietQPUHAL(driver=DigitalTwinDriver(params=params, dt_us=0.002), calibration=cal)
     hal_hadamard = hal.run_qasm("OPENQASM 2.0;\nqreg q[1];\nh q[0];\nmeasure q[0];\n", shots=4096, seed=10)
     hal_virtual_z = hal.run_qasm(
         "OPENQASM 2.0;\nqreg q[1];\nry(pi/2) q[0];\nrz(pi/2) q[0];\nrx(pi/2) q[0];\nmeasure q[0];\n",
@@ -448,7 +448,7 @@ def main() -> None:
         return p.resolve().relative_to(ROOT.resolve()).as_posix()
 
     report = {
-        "project": "VinQPU",
+        "project": "VietQPU",
         "stage": "Stage 0 Verification",
         "hardware_executed": False,
         "constants": {

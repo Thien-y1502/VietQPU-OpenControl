@@ -1,4 +1,4 @@
-"""VinQPU Open-Control & Physics Digital Twin Package.
+"""VietQPU Open-Control & Physics Digital Twin Package.
 
 Strict scientific provenance: every simulation output carries
 ``hardware_executed = False`` until connected to physical NV-diamond hardware.
@@ -24,7 +24,7 @@ from .nv_physics_twin import (
     solve_qubit_lindblad,
 )
 
-from .qhal_v1_bridge import VinQPUQHALv1Adapter
+from .qhal_v1_bridge import VietQPUQHALv1Adapter
 from .rf_em_verifier import (
     compute_epi_dichroic_optical_budget,
     compute_omega_loop_inductance_nh,
@@ -43,7 +43,7 @@ __all__ = [
     "NVParameters",
     "PulseSegment",
     "TIAConfig",
-    "VinQPUQHALv1Adapter",
+    "VietQPUQHALv1Adapter",
     "build_static_hamiltonian_mhz",
     "compute_epi_dichroic_optical_budget",
     "compute_nv_transition_frequencies_mhz",

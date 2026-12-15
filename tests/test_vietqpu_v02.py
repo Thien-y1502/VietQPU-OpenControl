@@ -1,4 +1,4 @@
-"""Verification tests for VinQPU v0.2 zero-defect hardware, TIA Bode stability & QHAL v1 bridge."""
+"""Verification tests for VietQPU v0.2 zero-defect hardware, TIA Bode stability & QHAL v1 bridge."""
 
 from __future__ import annotations
 
@@ -11,9 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
-from hardware.cad.vinqpu_g1_enclosure_v02 import compute_rf_b1_link_budget, generate_v02_rf_spec
-from vinqpu.qhal_v1_bridge import VinQPUQHALv1Adapter
-from vinqpu.tia_spice_verifier import sweep_tia_corners
+from hardware.cad.vietqpu_g1_enclosure_v02 import compute_rf_b1_link_budget, generate_v02_rf_spec
+from vietqpu.qhal_v1_bridge import VietQPUQHALv1Adapter
+from vietqpu.tia_spice_verifier import sweep_tia_corners
 
 
 def test_tia_v02_unconditionally_stable_across_all_corners() -> None:
@@ -43,7 +43,7 @@ def test_v02_4layer_16mm_rf_spec_and_b1_budgets() -> None:
 
 def test_v02_4layer_gerber_archive_complete() -> None:
     """Verify 4-layer Omega v0.2 Gerber ZIP includes GTL, GL2, GL3, GBL, GTS, GBS, GTO, GKO, DRL."""
-    zpath = ROOT / "hardware" / "pcb" / "VinQPU_G1_OmegaAntenna_v0.2_4L_1.6mm_Gerber.zip"
+    zpath = ROOT / "hardware" / "pcb" / "VietQPU_G1_OmegaAntenna_v0.2_4L_1.6mm_Gerber.zip"
     assert zpath.is_file(), "Missing v0.2 4-layer Gerber ZIP"
     required = {".GTL", ".GL2", ".GL3", ".GBL", ".GTS", ".GBS", ".GTO", ".GKO", ".DRL"}
     with zipfile.ZipFile(zpath, "r") as zf:
@@ -53,7 +53,7 @@ def test_v02_4layer_gerber_archive_complete() -> None:
 
 def test_qhal_v1_openqasm3_lifecycle_and_fail_closed_gates() -> None:
     """Verify qosys.qhal.v1 manifest, OpenQASM 3.0 execution, clock separation & STALE_MANIFEST."""
-    qhal = VinQPUQHALv1Adapter(calibration_ttl_s=600.0)
+    qhal = VietQPUQHALv1Adapter(calibration_ttl_s=600.0)
     m = qhal.manifest()
     assert m["abi"] == "qosys.qhal.v1"
     assert m["clock_domain"] == "CONTROLLER_MONOTONIC"

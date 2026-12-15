@@ -1,7 +1,7 @@
-"""Parametric CAD (OpenSCAD) & 50-Ohm Omega Antenna PCB Spec Generator for VinQPU Stage 1.
+"""Parametric CAD (OpenSCAD) & 50-Ohm Omega Antenna PCB Spec Generator for VietQPU Stage 1.
 
 Generates:
-  1. ``vinqpu_g1_enclosure.scad`` — ready to render to .STL / .STEP for HCMC 3D printing
+  1. ``vietqpu_g1_enclosure.scad`` — ready to render to .STL / .STEP for HCMC 3D printing
      or CNC black-anodized aluminum machining (light-tight labyrinth rim + safety interlock
      microswitch pocket + 520 nm laser cradle + RG645 filter slot + Zeeman magnet rail).
   2. ``omega_antenna_pcb_spec.json`` — Hammerstad-Jensen calculated 50-Ohm microstrip &
@@ -51,7 +51,7 @@ def generate_omega_antenna_spec() -> dict[str, Any]:
     w_50ohm = solve_50ohm_trace_width_mm(height_mm=substrate_h_mm, er=er_fr4, target_z0=50.0)
     z0_check = hammerstad_jensen_microstrip_z0(w_50ohm, substrate_h_mm, er_fr4)
     return {
-        "board_name": "VinQPU-G1-OmegaAntenna-v0.1",
+        "board_name": "VietQPU-G1-OmegaAntenna-v0.1",
         "board_size_mm": [40.0, 30.0],
         "layers": 2,
         "substrate": "FR4 TG155 (upgrade option: Rogers RO4350B for Stage 2)",
@@ -71,7 +71,7 @@ def generate_omega_antenna_spec() -> dict[str, Any]:
 
 def generate_openscad_enclosure() -> str:
     """Return parametric OpenSCAD source for the Stage 1 light-tight ODMR optical enclosure."""
-    return """// VinQPU Stage 1 — Light-Tight Optical & Microwave Enclosure (CW-ODMR v0.1)
+    return """// VietQPU Stage 1 — Light-Tight Optical & Microwave Enclosure (CW-ODMR v0.1)
 // All units in millimeters. Print in matte black SLA/PETG or CNC black-anodized 6061 aluminum.
 // SAFETY: Includes labyrinth light trap and lid interlock switch pocket for Class 3B 520nm laser.
 
@@ -151,7 +151,7 @@ light_tight_lid();
 def write_stage1_hardware_artifacts(out_dir: Path) -> tuple[Path, Path]:
     """Write OpenSCAD enclosure source and Omega PCB spec JSON to disk."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    scad_path = out_dir / "vinqpu_g1_enclosure.scad"
+    scad_path = out_dir / "vietqpu_g1_enclosure.scad"
     spec_path = out_dir / "omega_antenna_pcb_spec.json"
     scad_path.write_text(generate_openscad_enclosure(), encoding="utf-8")
     spec_path.write_text(json.dumps(generate_omega_antenna_spec(), indent=2), encoding="utf-8")

@@ -1,11 +1,11 @@
-"""Spec-Compliant RS-274X Gerber, Excellon Drill, SMT BOM & CPL Generator for VinQPU Stage 1.
+"""Spec-Compliant RS-274X Gerber, Excellon Drill, SMT BOM & CPL Generator for VietQPU Stage 1.
 
 Generates fabrication-ready ZIP archives for both Stage 1 PCBs (compatible with
 PCBWay, JLCPCB, and KiCad GerbView):
-  1. ``VinQPU_G1_OmegaAntenna_v0.1_Gerber.zip`` — 40 x 30 mm, 2-layer 0.8 mm FR4,
+  1. ``VietQPU_G1_OmegaAntenna_v0.1_Gerber.zip`` — 40 x 30 mm, 2-layer 0.8 mm FR4,
      controlled 50.00-Ohm microstrip feed (1.541 mm), 1.9 mm ID Omega loop at 2.870 GHz,
      bottom ground-plane magnetic keepout window, and 1.0 mm optical center aperture.
-  2. ``VinQPU_G1_PhotoTIA_v0.1_Gerber.zip`` — 40 x 35 mm, 2-layer 1.6 mm FR4,
+  2. ``VietQPU_G1_PhotoTIA_v0.1_Gerber.zip`` — 40 x 35 mm, 2-layer 1.6 mm FR4,
      BPW34 silicon photodiode + OPA350UA/OPA380AID (verified TI SOIC-8 pinout)
      single-supply +5 V TIA (Rf=470 kOhm, Cf=3.3 pF, Vref=+0.5 V, 100 Ohm cable iso).
      Includes matching SMT BOM CSV and Pick-and-Place CPL CSV.
@@ -105,7 +105,7 @@ class GerberLayer:
 
     def render(self) -> str:
         lines = [
-            f"G04 VinQPU-OpenControl RS-274X Layer: {self.name}*",
+            f"G04 VietQPU-OpenControl RS-274X Layer: {self.name}*",
             "%FSLAX44Y44*%",
             "%MOMM*%",
             "%LPD*%",
@@ -137,7 +137,7 @@ class ExcellonDrill:
         self.hits[self.tools[d_key]].append((x, y))
 
     def render(self) -> str:
-        lines = ["M48", "; VinQPU-OpenControl Metric Excellon Drill File", "METRIC,TZ"]
+        lines = ["M48", "; VietQPU-OpenControl Metric Excellon Drill File", "METRIC,TZ"]
         for dia, t_num in sorted(self.tools.items(), key=lambda kv: kv[1]):
             lines.append(f"T{t_num:02d}C{dia:.3f}")
         lines.append("%")
@@ -161,7 +161,7 @@ def _add_silk_box(layer: GerberLayer, x0: float, y0: float, x1: float, y1: float
 
 
 def build_omega_antenna_board(out_dir: Path) -> dict:
-    """Build Board #1: VinQPU-G1-OmegaAntenna-v0.1 (40x30 mm, 0.8 mm FR4, 50 Ohm)."""
+    """Build Board #1: VietQPU-G1-OmegaAntenna-v0.1 (40x30 mm, 0.8 mm FR4, 50 Ohm)."""
     w_board, h_board = 40.0, 30.0
     gtl = GerberLayer("OmegaAntenna_TopCopper")
     gbl = GerberLayer("OmegaAntenna_BottomCopper")
@@ -245,7 +245,7 @@ def build_omega_antenna_board(out_dir: Path) -> dict:
     _add_silk_box(gto, 34.8, 9.8, 39.5, 20.2, 0.18)
 
     fab_readme = (
-        "VinQPU-G1-OmegaAntenna-v0.1 Fabrication Notes (PCBWay / JLCPCB)\n"
+        "VietQPU-G1-OmegaAntenna-v0.1 Fabrication Notes (PCBWay / JLCPCB)\n"
         "===============================================================\n"
         "- Dimensions: 40.0 x 30.0 mm\n"
         "- Layers: 2 (Top .GTL, Bottom .GBL)\n"
@@ -255,15 +255,15 @@ def build_omega_antenna_board(out_dir: Path) -> dict:
         "- Center 1.0 mm hole at (20.0, 15.35) is optical aperture; bottom GND has 4x4 mm keepout.\n"
     )
 
-    zip_path = out_dir / "VinQPU_G1_OmegaAntenna_v0.1_Gerber.zip"
+    zip_path = out_dir / "VietQPU_G1_OmegaAntenna_v0.1_Gerber.zip"
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("VinQPU_G1_OmegaAntenna.GTL", gtl.render())
-        zf.writestr("VinQPU_G1_OmegaAntenna.GBL", gbl.render())
-        zf.writestr("VinQPU_G1_OmegaAntenna.GTS", gts.render())
-        zf.writestr("VinQPU_G1_OmegaAntenna.GBS", gbs.render())
-        zf.writestr("VinQPU_G1_OmegaAntenna.GTO", gto.render())
-        zf.writestr("VinQPU_G1_OmegaAntenna.GKO", gko.render())
-        zf.writestr("VinQPU_G1_OmegaAntenna.DRL", drl.render())
+        zf.writestr("VietQPU_G1_OmegaAntenna.GTL", gtl.render())
+        zf.writestr("VietQPU_G1_OmegaAntenna.GBL", gbl.render())
+        zf.writestr("VietQPU_G1_OmegaAntenna.GTS", gts.render())
+        zf.writestr("VietQPU_G1_OmegaAntenna.GBS", gbs.render())
+        zf.writestr("VietQPU_G1_OmegaAntenna.GTO", gto.render())
+        zf.writestr("VietQPU_G1_OmegaAntenna.GKO", gko.render())
+        zf.writestr("VietQPU_G1_OmegaAntenna.DRL", drl.render())
         zf.writestr("README_FAB.txt", fab_readme)
 
     return {
@@ -304,7 +304,7 @@ def _place_0805(
 
 
 def build_photo_tia_board(out_dir: Path) -> dict:
-    """Build Board #2: VinQPU-G1-PhotoTIA-v0.1 (40x35 mm, 1.6 mm FR4, BPW34 + OPA350/OPA380).
+    """Build Board #2: VietQPU-G1-PhotoTIA-v0.1 (40x35 mm, 1.6 mm FR4, BPW34 + OPA350/OPA380).
 
     Verified TI SOIC-8 Pinout (OPA350UA / OPA380AID, Top View):
       Pin 1: NC   | Pin 8: NC
@@ -489,7 +489,7 @@ def build_photo_tia_board(out_dir: Path) -> dict:
         ("C_DEC2", "10uF X7R 16V 0805", "0805", "1", "Samsung", "Op-amp V+ bulk decoupling"),
         ("J1", "Header 1x3 2.54mm", "HDR-3_2.54mm (THT)", "1", "Generic", "Pin1=+5V, Pin2=V_OUT, Pin3=GND"),
     ]
-    bom_path = out_dir / "VinQPU_G1_PhotoTIA_v0.1_BOM.csv"
+    bom_path = out_dir / "VietQPU_G1_PhotoTIA_v0.1_BOM.csv"
     with bom_path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["Designator", "Comment", "Footprint", "Quantity", "Manufacturer", "Notes"])
@@ -506,31 +506,31 @@ def build_photo_tia_board(out_dir: Path) -> dict:
         ("C_DEC1", "29.800mm", "22.800mm", "Top", "90"),
         ("C_DEC2", "33.200mm", "22.800mm", "Top", "90"),
     ]
-    cpl_path = out_dir / "VinQPU_G1_PhotoTIA_v0.1_CPL.csv"
+    cpl_path = out_dir / "VietQPU_G1_PhotoTIA_v0.1_CPL.csv"
     with cpl_path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         w.writerows(cpl_rows)
 
     fab_readme = (
-        "VinQPU-G1-PhotoTIA-v0.1 Fabrication & SMT Assembly Notes (PCBWay / JLCPCB)\n"
+        "VietQPU-G1-PhotoTIA-v0.1 Fabrication & SMT Assembly Notes (PCBWay / JLCPCB)\n"
         "==========================================================================\n"
         "- Dimensions: 40.0 x 35.0 mm, 2 Layers, FR4 1.6 mm, 1 oz Cu, Lead-Free HASL/ENIG\n"
         "- Verified TI SOIC-8 pinout for OPA350UA / OPA380AID (Pin2=-IN, Pin3=+IN, Pin4=GND, Pin6=OUT, Pin7=+5V)\n"
-        "- SMT assembly parts listed in VinQPU_G1_PhotoTIA_v0.1_BOM.csv & CPL.csv\n"
+        "- SMT assembly parts listed in VietQPU_G1_PhotoTIA_v0.1_BOM.csv & CPL.csv\n"
         "- Through-hole parts D1 (BPW34: Cathode at y=20.64, Anode at y=15.56) and J1 (1x3 2.54mm header)\n"
     )
 
-    zip_path = out_dir / "VinQPU_G1_PhotoTIA_v0.1_Gerber.zip"
+    zip_path = out_dir / "VietQPU_G1_PhotoTIA_v0.1_Gerber.zip"
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("VinQPU_G1_PhotoTIA.GTL", gtl.render())
-        zf.writestr("VinQPU_G1_PhotoTIA.GBL", gbl.render())
-        zf.writestr("VinQPU_G1_PhotoTIA.GTS", gts.render())
-        zf.writestr("VinQPU_G1_PhotoTIA.GBS", gbs.render())
-        zf.writestr("VinQPU_G1_PhotoTIA.GTP", gtp.render())
-        zf.writestr("VinQPU_G1_PhotoTIA.GTO", gto.render())
-        zf.writestr("VinQPU_G1_PhotoTIA.GKO", gko.render())
-        zf.writestr("VinQPU_G1_PhotoTIA.DRL", drl.render())
+        zf.writestr("VietQPU_G1_PhotoTIA.GTL", gtl.render())
+        zf.writestr("VietQPU_G1_PhotoTIA.GBL", gbl.render())
+        zf.writestr("VietQPU_G1_PhotoTIA.GTS", gts.render())
+        zf.writestr("VietQPU_G1_PhotoTIA.GBS", gbs.render())
+        zf.writestr("VietQPU_G1_PhotoTIA.GTP", gtp.render())
+        zf.writestr("VietQPU_G1_PhotoTIA.GTO", gto.render())
+        zf.writestr("VietQPU_G1_PhotoTIA.GKO", gko.render())
+        zf.writestr("VietQPU_G1_PhotoTIA.DRL", drl.render())
         zf.writestr("README_FAB.txt", fab_readme)
 
     return {
@@ -609,7 +609,7 @@ def render_pcb_preview(out_dir: Path, omega: dict, tia: dict) -> Path:
     plt.rcParams.update({"font.family": "serif", "font.serif": ["STIXGeneral", "DejaVu Serif"]})
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 5.2), layout="constrained")
     fig.suptitle(
-        "VinQPU Stage 1 — Ready-to-Fabricate 2-Layer PCB Gerbers (Gold: Top Cu | Blue/Cyan: Bottom GND/Bridge | Black: Drills)",
+        "VietQPU Stage 1 — Ready-to-Fabricate 2-Layer PCB Gerbers (Gold: Top Cu | Blue/Cyan: Bottom GND/Bridge | Black: Drills)",
         fontsize=10.3,
         fontweight="bold",
         color="#0F172A",
@@ -618,7 +618,7 @@ def render_pcb_preview(out_dir: Path, omega: dict, tia: dict) -> Path:
     _render_board_panel(
         ax1,
         omega,
-        "(a) VinQPU-G1-OmegaAntenna-v0.1 (40×30 mm, 0.8 mm FR4)",
+        "(a) VietQPU-G1-OmegaAntenna-v0.1 (40×30 mm, 0.8 mm FR4)",
         [
             (2.4, 22.0, "SMA RF IN", "#E2E8F0"),
             (37.6, 22.0, "50Ω LOAD", "#E2E8F0"),
@@ -629,7 +629,7 @@ def render_pcb_preview(out_dir: Path, omega: dict, tia: dict) -> Path:
     _render_board_panel(
         ax2,
         tia,
-        "(b) VinQPU-G1-PhotoTIA-v0.1 (40×35 mm, 1.6 mm FR4)",
+        "(b) VietQPU-G1-PhotoTIA-v0.1 (40×35 mm, 1.6 mm FR4)",
         [
             (11.0, 24.8, "BPW34\nPhotodiode", "#FEF08A"),
             (22.0, 31.6, "Rf=470k || Cf=3.3pF", "#E2E8F0"),

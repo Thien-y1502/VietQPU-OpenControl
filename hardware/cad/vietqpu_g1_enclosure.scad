@@ -1,4 +1,4 @@
-// VinQPU Stage 1 — Light-Tight Optical & Microwave Enclosure (CW-ODMR v0.1)
+// VietQPU Stage 1 — Light-Tight Optical & Microwave Enclosure (CW-ODMR v0.1)
 // All units in millimeters. Print in matte black SLA/PETG or CNC black-anodized 6061 aluminum.
 // SAFETY: Includes labyrinth light trap and lid interlock switch pocket for Class 3B 520nm laser.
 

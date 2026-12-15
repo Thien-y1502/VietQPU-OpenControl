@@ -1,6 +1,6 @@
-# VinQPU v0.2.1 — Zero-Rework Engineering Handoff, Multi-Stage FMEA & Fabrication Blueprint
+# VietQPU v0.2.1 — Zero-Rework Engineering Handoff, Multi-Stage FMEA & Fabrication Blueprint
 
-**Hardware Release:** `VinQPU-v0.2.1-ZeroRework`  
+**Hardware Release:** `VietQPU-v0.2.1-ZeroRework`  
 **License:** CERN-OHL-P v2 (Hardware) / Apache-2.0 (Software & Control Stack)  
 **Verification Status:** `19/19` automated physics, electromagnetic, Bode-stability, Gerber, CAD-alignment, and `qosys.qhal.v1` tests **PASS** (`hardware_executed: false` until physical Stage 1B diamond measurements are recorded).
 
@@ -18,13 +18,13 @@ First-generation low-cost NV-center builds routinely fail on five hidden physics
 | **4** | **45° Angled PCB Milling & Mechanical SMA/Magnet Clash** | Tilted 45° PCB mounting complicates CNC tolerances and shrinks effective diamond aperture; placing the Zeeman magnet screw on the same `y=88` axis as the right SMA causes physical interference. | **Flat vertical `XZ` PCB mount** (`x = 43.0..83.0 mm`, `z = 16.65..46.65 mm`) aligns the shifted loop center `(u=22.0, v=15.35)` **exact to `0.00 mm`** onto optical axis `(x=65.0, z=32.0)`. External Brass M6 Zeeman lead screw sits at `y = 105.0 mm` (**`17.0 mm` clear** of the `y = 88.0 mm` SMA load and clear of the rear beam dump). |
 | **5** | **Blind Debugging With Expensive Diamond Installed** | Debugging optics, RF, and TIA simultaneously with an NV diamond makes it impossible to distinguish optical misalignment from RF mismatch or diamond quality. | **Mandatory 4-Bench Isolation + Stage 1A Synthetic Ruby (`694.3 nm`, ~$1)**: align the entire `520 nm` $\to$ dichroic $\to$ lens $\to$ `LP650` $\to$ `PhotoTIA` optical path to `>1.5 V` red fluorescence on a $1 synthetic ruby chip *before* dropping in the NV diamond for Stage 1B! |
 
-![VinQPU v0.2.1 Zero-Rework Fabrication Proof](../hardware/pcb/stage1_v021_zero_rework_verification.png)
+![VietQPU v0.2.1 Zero-Rework Fabrication Proof](../hardware/pcb/stage1_v021_zero_rework_verification.png)
 
 ---
 
 ## 2. Exact Mathematical & Electromagnetic Verification Ledger
 
-All numerical specifications below are deterministically reproduced by `src/vinqpu/rf_em_verifier.py`, `src/vinqpu/tia_spice_verifier.py`, and `hardware/pcb/generate_stage1_v021_zero_rework.py` (`hardware/cad/vinqpu_v021_verified_engineering_spec.json`):
+All numerical specifications below are deterministically reproduced by `src/vietqpu/rf_em_verifier.py`, `src/vietqpu/tia_spice_verifier.py`, and `hardware/pcb/generate_stage1_v021_zero_rework.py` (`hardware/cad/vietqpu_v021_verified_engineering_spec.json`):
 
 ### 2.1 Spin-1 NV-Center Ground-State Hamiltonian (Exact)
 $$H / h = D(T)\left(S_z^2 - \frac{2}{3}I\right) + E\left(S_x^2 - S_y^2\right) + \gamma_{\text{NV}}\,\mathbf{B}_0 \cdot \mathbf{S}$$
@@ -64,7 +64,7 @@ Because real FR4 permittivity ($\varepsilon_r = 4.2\text{–}4.6$), SMA launch c
 
 ## 3. Forward-Scalability Contract (Stage 1 → Stage 4: Zero Throwaway Hardware)
 
-Every mechanical interface, optical bay, RF connector datum, and software ABI in `VinQPU v0.2.1` is locked to carry directly into multi-qubit upgrades without discarding prior hardware:
+Every mechanical interface, optical bay, RF connector datum, and software ABI in `VietQPU v0.2.1` is locked to carry directly into multi-qubit upgrades without discarding prior hardware:
 
 | Stage | Physical Quantum Capability | Qubits | What Carries Over Unchanged from Previous Stage | Only New Modular Drop-In Upgrade |
 | :--- | :--- | :---: | :--- | :--- |
@@ -94,8 +94,8 @@ Every mechanical interface, optical bay, RF connector datum, and software ABI in
 
 ## 5. Complete 4-Package Fabrication Specification (Vendor Handoff)
 
-### Package 1: `VinQPU-G1-OmegaAntenna-v0.2.1` (4-Layer RF PCB)
-- **Archive:** `hardware/pcb/VinQPU_G1_OmegaAntenna_v0.2.1_4L_PiMatch_OSP_Gerber.zip` (9 layers: `GTL, GL2, GL3, GBL, GTS, GBS, GTO, GKO, DRL` + `README_FAB.txt`).
+### Package 1: `VietQPU-G1-OmegaAntenna-v0.2.1` (4-Layer RF PCB)
+- **Archive:** `hardware/pcb/VietQPU_G1_OmegaAntenna_v0.2.1_4L_PiMatch_OSP_Gerber.zip` (9 layers: `GTL, GL2, GL3, GBL, GTS, GBS, GTO, GKO, DRL` + `README_FAB.txt`).
 - **Dimensions & Stackup:** `40.0 × 30.0 mm`, **4 layers**, total thickness **`1.6 mm`**, standard FR4 impedance stackup (`JLC04161H-7628` or PCBWay equivalent with $h_{12} = 0.2104\text{ mm}$, $\varepsilon_r \approx 4.4$, `1 oz` outer copper $\implies$ `0.375 mm` `50.0 Ω` feed microstrip).
 - **Mandatory Surface Finish:** **OSP** *(preferred)* or **Immersion Silver (ImAg)** or **Lead-Free HASL**. **DO NOT SELECT ENIG.**
 - **Connectors & RF Components:**
@@ -104,14 +104,14 @@ Every mechanical interface, optical bay, RF connector datum, and software ABI in
   - `C_S` (0603): **Murata `GJM1885C1HR82BB01D` (`0.82 pF`, ±0.05 pF, High-Q NP0/C0G)** — order tuning kit `{0.68, 0.75, 0.82, 0.91, 1.0, 1.2} pF` (10 pcs each);
   - `C_P1`, `C_P2` (0603): **DNP by default** (order `{0.1, 0.2, 0.3} pF` Murata `GJM` only as VNA trim backup).
 
-### Package 2: `VinQPU-G1-PhotoTIA-v0.2` (Low-Noise Photodetector PCBA)
-- **Files:** `hardware/pcb/VinQPU_G1_PhotoTIA_v0.1_Gerber.zip` + `VinQPU_G1_PhotoTIA_v0.1_BOM.csv` + `VinQPU_G1_PhotoTIA_v0.1_CPL.csv`.
+### Package 2: `VietQPU-G1-PhotoTIA-v0.2` (Low-Noise Photodetector PCBA)
+- **Files:** `hardware/pcb/VietQPU_G1_PhotoTIA_v0.1_Gerber.zip` + `VietQPU_G1_PhotoTIA_v0.1_BOM.csv` + `VietQPU_G1_PhotoTIA_v0.1_CPL.csv`.
 - **Mandatory Op-Amp Lock (v0.2 Bode-Verified):** Populate `U1` (SOIC-8) with **`OPA350UA`** or **`OPA380AID`** (TI verified pinout: `Pin2=-IN, Pin3=+IN, Pin4=GND, Pin6=OUT, Pin7=+5V`), $R_f = 470\text{ k}\Omega$ (`0603` 1% thin-film), $C_f = 3.3\text{ pF}$ (`0603` NP0/C0G), photodiode `BPW34` reverse-biased (`V_ref = +0.50 V`).
 - **Shielding & Power Rule:** Mount inside a grounded aluminum/copper-tape sub-shield leaving only a `6 mm` optical entry aperture directly behind the `LP650` filter. Supply `+5 V` from a **dedicated low-noise LDO** (NOT directly from the RP2040 USB 5V pin).
 - **Zero-Delay Plan-B Fallback:** The `40 × 14 mm` Hot-Swap Detector Bay also accepts an off-the-shelf pre-tested silicon photodetector module (e.g., `OPT101` or `Thorlabs PDA36A2` external fiber coupler) with zero enclosure rework.
 
-### Package 3: `vinqpu_g1_enclosure_v021_epi_dichroic.scad` (Optical Enclosure)
-- **File:** `hardware/cad/vinqpu_g1_enclosure_v021_epi_dichroic.scad` (`136 × 124 × 62 mm`, `4 mm` wall, labyrinth light-trap lid).
+### Package 3: `vietqpu_g1_enclosure_v021_epi_dichroic.scad` (Optical Enclosure)
+- **File:** `hardware/cad/vietqpu_g1_enclosure_v021_epi_dichroic.scad` (`136 × 124 × 62 mm`, `4 mm` wall, labyrinth light-trap lid).
 - **Material Options:**
   - *Prototype ($15–$25):* **Matte-black SLA resin** (spray interior with ultra-flat black optical paint such as Musou Black / Krylon Ultra-Flat Black to suppress stray scattering);
   - *Production ($55–$90):* **CNC 6061-T6 Aluminum** (strictly non-magnetic), **bead-blasted matte-black anodized** inside and out.

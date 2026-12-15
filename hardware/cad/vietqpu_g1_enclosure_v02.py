@@ -1,4 +1,4 @@
-"""VinQPU v0.2 Zero-Defect CAD (90-Deg Orthogonal Collection + Beam Dump) & 4L 1.6mm RF Spec.
+"""VietQPU v0.2 Zero-Defect CAD (90-Deg Orthogonal Collection + Beam Dump) & 4L 1.6mm RF Spec.
 
 Fixes ALL 5 hardware failure modes identified in v0.1 FMEA:
   1. 90-degree orthogonal optical collection (+Y) + conical Beam Dump (+X) + Dielectric LP650
@@ -7,7 +7,7 @@ Fixes ALL 5 hardware failure modes identified in v0.1 FMEA:
      exact 50.00-Ohm trace width = 0.375 mm matching both standard 1.6 mm edge SMA connectors
      and the 0.40 mm Omega loop with zero step discontinuity.
   3. External M6 Zeeman magnet lead screw & focus collar accessible with lid strictly CLOSED.
-  4. Hot-swappable Detector Bay accepting either VinQPU-G1-PhotoTIA-v0.2 OR a commercial Plan-B
+  4. Hot-swappable Detector Bay accepting either VietQPU-G1-PhotoTIA-v0.2 OR a commercial Plan-B
      factory-tested amplified photodiode module.
   5. Stage 2 Double Split-Ring Resonator (DSRR) RF B1 link-budget calculator included.
 """
@@ -19,7 +19,7 @@ import math
 from pathlib import Path
 from typing import Any
 
-from .vinqpu_g1_enclosure import hammerstad_jensen_microstrip_z0, solve_50ohm_trace_width_mm
+from .vietqpu_g1_enclosure import hammerstad_jensen_microstrip_z0, solve_50ohm_trace_width_mm
 
 MU_0: float = 4.0 * math.pi * 1e-7
 GAMMA_NV_MHZ_PER_G: float = 2.8031679
@@ -62,7 +62,7 @@ def generate_v02_rf_spec() -> dict[str, Any]:
     z0_chk = hammerstad_jensen_microstrip_z0(w_50, h_prepreg_mm, er_7628)
 
     return {
-        "board_name": "VinQPU-G1-OmegaAntenna-v0.2-4L-1.6mm",
+        "board_name": "VietQPU-G1-OmegaAntenna-v0.2-4L-1.6mm",
         "board_size_mm": [40.0, 30.0],
         "layers": 4,
         "stackup": "Standard 1.6 mm 4-Layer FR4 (JLC04161H-7628 / PCBWay 4L): L1=RF Signal, L2=Solid RF GND, L3=Shield GND, L4=SMA Bottom GND",
@@ -81,7 +81,7 @@ def generate_v02_rf_spec() -> dict[str, Any]:
             "HMC241 External Fast RF Switch (<10 ns, 337 Hz Lock-In chop + Stage 2 pulsed Rabi)",
             "Broadband RF PA (+23 dBm Stage 1 -> +33 dBm Stage 2)",
             "3 dB Fixed SMA Attenuator (protects PA from VSWR reflections)",
-            "VinQPU-G1-OmegaAntenna-v0.2 -> 50-Ohm 2W SMA Termination Load",
+            "VietQPU-G1-OmegaAntenna-v0.2 -> 50-Ohm 2W SMA Termination Load",
         ],
         "rf_b1_budgets": {
             "stage1_cw_odmr_broadband_23dbm": compute_rf_b1_link_budget(23.0, loop_radius_mm=1.15, resonator_q=1.0),
@@ -93,7 +93,7 @@ def generate_v02_rf_spec() -> dict[str, Any]:
 
 def generate_openscad_v02_enclosure() -> str:
     """Return parametric OpenSCAD source for Stage 1 v0.2 90-degree Orthogonal Optical Box."""
-    return """// VinQPU Stage 1 v0.2 — 90-Degree Orthogonal Optical & Microwave Enclosure (Zero-Autofluorescence)
+    return """// VietQPU Stage 1 v0.2 — 90-Degree Orthogonal Optical & Microwave Enclosure (Zero-Autofluorescence)
 // Units: mm. Fabricate in matte-black SLA/PETG (prototype) or black-anodized 6061 Aluminum (final).
 //
 // OPTICAL GEOMETRY (FIXES v0.1 STRAIGHT-THROUGH SATURATION):
@@ -196,8 +196,8 @@ v02_light_tight_lid();
 
 def write_v02_cad_artifacts(out_dir: Path) -> tuple[Path, Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
-    scad_path = out_dir / "vinqpu_g1_enclosure_v02.scad"
-    spec_path = out_dir / "vinqpu_v02_rf_antenna_spec.json"
+    scad_path = out_dir / "vietqpu_g1_enclosure_v02.scad"
+    spec_path = out_dir / "vietqpu_v02_rf_antenna_spec.json"
     scad_path.write_text(generate_openscad_v02_enclosure(), encoding="utf-8")
     spec_path.write_text(json.dumps(generate_v02_rf_spec(), indent=2), encoding="utf-8")
     return scad_path, spec_path

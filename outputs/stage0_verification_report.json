@@ -1,12 +1,12 @@
 {
-  "project": "VinQPU",
+  "project": "VietQPU",
   "stage": "Stage 0 Verification",
   "hardware_executed": false,
   "constants": {
     "d_zero_field_mhz": 2870.0,
     "gamma_nv_mhz_per_g": 2.803167935802108
   },
-  "stage1_cad_scad": "hardware/cad/vinqpu_g1_enclosure.scad",
+  "stage1_cad_scad": "hardware/cad/vietqpu_g1_enclosure.scad",
   "stage1_pcb_spec": "hardware/cad/omega_antenna_pcb_spec.json",
   "zeeman_b25_transitions_mhz": [
     2799.9047501773966,
@@ -21,9 +21,9 @@
   "hal_hadamard_p0": 0.5239,
   "hal_virtual_z_return_p0": 0.8798,
   "figures": {
-    "physics_twin_pdf": "outputs/fig1_vinqpu_stage0_physics_twin.pdf",
-    "physics_twin_png": "outputs/fig1_vinqpu_stage0_physics_twin.png",
-    "architecture_pdf": "outputs/fig2_vinqpu_architecture_schematic.pdf",
-    "architecture_png": "outputs/fig2_vinqpu_architecture_schematic.png"
+    "physics_twin_pdf": "outputs/fig1_vietqpu_stage0_physics_twin.pdf",
+    "physics_twin_png": "outputs/fig1_vietqpu_stage0_physics_twin.png",
+    "architecture_pdf": "outputs/fig2_vietqpu_architecture_schematic.pdf",
+    "architecture_png": "outputs/fig2_vietqpu_architecture_schematic.png"
   }
 }

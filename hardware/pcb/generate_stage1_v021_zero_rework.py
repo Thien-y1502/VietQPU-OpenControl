@@ -1,4 +1,4 @@
-"""VinQPU v0.2.1 Zero-Rework 4-Layer 1.6mm Pi-Match Omega Gerber & Epi-Dichroic Scalable CAD.
+"""VietQPU v0.2.1 Zero-Rework 4-Layer 1.6mm Pi-Match Omega Gerber & Epi-Dichroic Scalable CAD.
 
 Resolves ALL final red-team findings before manufacturing freeze:
   1. Adds tunable 0603 High-Q RF Pi-Match network (C_S series + C_P1/C_P2 shunt GND) right beside
@@ -32,8 +32,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
-from hardware.cad.vinqpu_g1_enclosure import solve_50ohm_trace_width_mm
-from hardware.cad.vinqpu_g1_enclosure_v02 import compute_rf_b1_link_budget
+from hardware.cad.vietqpu_g1_enclosure import solve_50ohm_trace_width_mm
+from hardware.cad.vietqpu_g1_enclosure_v02 import compute_rf_b1_link_budget
 from hardware.pcb.generate_stage1_gerbers import (
     ExcellonDrill,
     GerberLayer,
@@ -41,7 +41,7 @@ from hardware.pcb.generate_stage1_gerbers import (
     _add_silk_box,
     _render_board_panel,
 )
-from vinqpu.rf_em_verifier import (
+from vietqpu.rf_em_verifier import (
     compute_epi_dichroic_optical_budget,
     compute_omega_loop_inductance_nh,
     simulate_antenna_s11_sweep,
@@ -175,7 +175,7 @@ def build_omega_v021_pimatch_4l_board(out_dir: Path) -> dict:
     match_info = solve_series_matching_cap_pf(l_nh, 2.870, 0.55)
 
     fab_readme = (
-        "VinQPU-G1-OmegaAntenna-v0.2.1 (4L 1.6mm NON-MAGNETIC OSP + Tunable 0603 Pi-Match)\n"
+        "VietQPU-G1-OmegaAntenna-v0.2.1 (4L 1.6mm NON-MAGNETIC OSP + Tunable 0603 Pi-Match)\n"
         "=================================================================================\n"
         "- Dimensions: 40.0 x 30.0 mm, 4 Layers (GTL, GL2, GL3, GBL), Total Thickness: 1.6 mm\n"
         "- Stackup: Standard 4L FR4 (JLC04161H-7628 / PCBWay 4L, L1-L2 = 0.2104 mm -> 0.375 mm 50 Ohm)\n"
@@ -190,17 +190,17 @@ def build_omega_v021_pimatch_4l_board(out_dir: Path) -> dict:
         "- Mounting Hardware: Use NON-MAGNETIC Brass or Nylon/PEEK M3 screws only!\n"
     )
 
-    zip_path = out_dir / "VinQPU_G1_OmegaAntenna_v0.2.1_4L_PiMatch_OSP_Gerber.zip"
+    zip_path = out_dir / "VietQPU_G1_OmegaAntenna_v0.2.1_4L_PiMatch_OSP_Gerber.zip"
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("VinQPU_OmegaV021.GTL", gtl.render())
-        zf.writestr("VinQPU_OmegaV021.GL2", gl2.render())
-        zf.writestr("VinQPU_OmegaV021.GL3", gl3.render())
-        zf.writestr("VinQPU_OmegaV021.GBL", gbl.render())
-        zf.writestr("VinQPU_OmegaV021.GTS", gts.render())
-        zf.writestr("VinQPU_OmegaV021.GBS", gbs.render())
-        zf.writestr("VinQPU_OmegaV021.GTO", gto.render())
-        zf.writestr("VinQPU_OmegaV021.GKO", gko.render())
-        zf.writestr("VinQPU_OmegaV021.DRL", drl.render())
+        zf.writestr("VietQPU_OmegaV021.GTL", gtl.render())
+        zf.writestr("VietQPU_OmegaV021.GL2", gl2.render())
+        zf.writestr("VietQPU_OmegaV021.GL3", gl3.render())
+        zf.writestr("VietQPU_OmegaV021.GBL", gbl.render())
+        zf.writestr("VietQPU_OmegaV021.GTS", gts.render())
+        zf.writestr("VietQPU_OmegaV021.GBS", gbs.render())
+        zf.writestr("VietQPU_OmegaV021.GTO", gto.render())
+        zf.writestr("VietQPU_OmegaV021.GKO", gko.render())
+        zf.writestr("VietQPU_OmegaV021.DRL", drl.render())
         zf.writestr("README_FAB.txt", fab_readme)
 
     return {
@@ -218,7 +218,7 @@ def build_omega_v021_pimatch_4l_board(out_dir: Path) -> dict:
 
 def generate_epi_dichroic_scad_v021() -> str:
     """Return parametric OpenSCAD for v0.2.1 Epi-Fluorescence Dichroic Box (Stage 1 -> Stage 3 Scalable)."""
-    return """// VinQPU v0.2.1 — Epi-Fluorescence Dichroic Optical & Microwave Enclosure (Stage 1 -> Stage 3 Scalable)
+    return """// VietQPU v0.2.1 — Epi-Fluorescence Dichroic Optical & Microwave Enclosure (Stage 1 -> Stage 3 Scalable)
 // Units: mm. Fabricate in matte-black SLA (prototype) or black-anodized 6061 Aluminum (non-magnetic!).
 // ALL FASTENERS MUST BE NON-MAGNETIC BRASS OR NYLON M3!
 //
@@ -333,7 +333,7 @@ def render_v021_verification_figure(
     fig = plt.figure(figsize=(12.6, 8.4), layout="constrained")
     gs = fig.add_gridspec(2, 2, height_ratios=[1.02, 1.08])
     fig.suptitle(
-        "VinQPU v0.2.1 — Zero-Rework Fabrication Proof (Non-Magnetic OSP 4L Pi-Match PCB + VNA S11 + Scalable Epi-Dichroic Optics)",
+        "VietQPU v0.2.1 — Zero-Rework Fabrication Proof (Non-Magnetic OSP 4L Pi-Match PCB + VNA S11 + Scalable Epi-Dichroic Optics)",
         fontsize=10.6,
         fontweight="bold",
         color="#0F172A",
@@ -474,7 +474,7 @@ def main() -> None:
     cad_dir = ROOT / "hardware" / "cad"
 
     omega = build_omega_v021_pimatch_4l_board(pcb_dir)
-    scad_path = cad_dir / "vinqpu_g1_enclosure_v021_epi_dichroic.scad"
+    scad_path = cad_dir / "vietqpu_g1_enclosure_v021_epi_dichroic.scad"
     scad_path.write_text(generate_epi_dichroic_scad_v021(), encoding="utf-8")
 
     freqs = np.linspace(2.50, 3.25, 301)
@@ -483,7 +483,7 @@ def main() -> None:
     epi_budget = compute_epi_dichroic_optical_budget()
 
     spec_out = {
-        "release": "VinQPU-v0.2.1-ZeroRework",
+        "release": "VietQPU-v0.2.1-ZeroRework",
         "pcb_surface_finish": "OSP or Immersion Silver (STRICTLY NO ENIG / NO NICKEL)",
         "fasteners_near_diamond": "Non-Magnetic Brass or Nylon/PEEK M3 only",
         "optical_axis_mm": {"x": 65.0, "z": 32.0},
@@ -498,7 +498,7 @@ def main() -> None:
             "stage2_pulsed_dsrr_q35_30dbm": compute_rf_b1_link_budget(30.0, 1.15, 35.0),
         },
     }
-    spec_path = cad_dir / "vinqpu_v021_verified_engineering_spec.json"
+    spec_path = cad_dir / "vietqpu_v021_verified_engineering_spec.json"
     spec_path.write_text(json.dumps(spec_out, indent=2), encoding="utf-8")
 
     fig_png = render_v021_verification_figure(pcb_dir, omega, s11_raw, s11_matched, epi_budget)

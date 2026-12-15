@@ -1,4 +1,4 @@
-// VinQPU Stage 1 v0.2 — 90-Degree Orthogonal Optical & Microwave Enclosure (Zero-Autofluorescence)
+// VietQPU Stage 1 v0.2 — 90-Degree Orthogonal Optical & Microwave Enclosure (Zero-Autofluorescence)
 // Units: mm. Fabricate in matte-black SLA/PETG (prototype) or black-anodized 6061 Aluminum (final).
 //
 // OPTICAL GEOMETRY (FIXES v0.1 STRAIGHT-THROUGH SATURATION):

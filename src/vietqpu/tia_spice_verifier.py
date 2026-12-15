@@ -1,6 +1,6 @@
-"""Small-Signal AC Stability (Bode Phase Margin) & Noise Verifier for VinQPU PhotoTIA v0.2.
+"""Small-Signal AC Stability (Bode Phase Margin) & Noise Verifier for VietQPU PhotoTIA v0.2.
 
-Mathematically verifies that ``VinQPU-G1-PhotoTIA-v0.2`` (BPW34 + OPA350UA / OPA380AID,
+Mathematically verifies that ``VietQPU-G1-PhotoTIA-v0.2`` (BPW34 + OPA350UA / OPA380AID,
 Rf = 470 kOhm, Cf = 3.3 pF, Vref = +0.5 V) is unconditionally stable (Phase Margin > 65 deg)
 and meets ATP-06 baseline noise (< 2 mV RMS) across photodiode capacitances C_D in [30, 100] pF
 BEFORE sending the PCB to fabrication.
@@ -19,7 +19,7 @@ K_BOLTZMANN: float = 1.380649e-23
 
 @dataclass(frozen=True)
 class TIAConfig:
-    """Exact component parameters for VinQPU-G1-PhotoTIA-v0.2."""
+    """Exact component parameters for VietQPU-G1-PhotoTIA-v0.2."""
 
     opamp_name: str = "OPA350UA"
     gbw_hz: float = 38.0e6            # OPA350UA: 38 MHz (OPA380AID: 90 MHz)

@@ -1,4 +1,4 @@
-"""Strict physics-invariant & fail-closed unit tests for VinQPU Stage 0."""
+"""Strict physics-invariant & fail-closed unit tests for VietQPU Stage 0."""
 
 from __future__ import annotations
 
@@ -18,12 +18,12 @@ from firmware.rp2040_pio.pulse_sequencer import (
     build_lockin_rabi_sequence,
     compile_pio_program_words,
 )
-from hardware.cad.vinqpu_g1_enclosure import (
+from hardware.cad.vietqpu_g1_enclosure import (
     generate_omega_antenna_spec,
     hammerstad_jensen_microstrip_z0,
     solve_50ohm_trace_width_mm,
 )
-from vinqpu.constants import (
+from vietqpu.constants import (
     D_ZERO_FIELD_MHZ,
     GAMMA_NV_MHZ_PER_G,
     NV_CRYSTAL_AXES,
@@ -31,8 +31,8 @@ from vinqpu.constants import (
     S_Y_SPIN1,
     S_Z_SPIN1,
 )
-from vinqpu.lockin_dsp import demodulate_lockin, synthesize_noisy_photodiode_stream
-from vinqpu.nv_physics_twin import (
+from vietqpu.lockin_dsp import demodulate_lockin, synthesize_noisy_photodiode_stream
+from vietqpu.nv_physics_twin import (
     NVParameters,
     PulseSegment,
     compute_nv_transition_frequencies_mhz,
@@ -42,7 +42,7 @@ from vinqpu.nv_physics_twin import (
     simulate_ramsey,
     solve_qubit_lindblad,
 )
-from vinqpu.qpu_hal import DigitalTwinDriver, HardwareCalibration, VinQPUHAL
+from vietqpu.qpu_hal import DigitalTwinDriver, HardwareCalibration, VietQPUHAL
 
 
 def test_spin1_algebra_exact() -> None:
@@ -116,7 +116,7 @@ def test_qpu_hal_virtual_z_and_hadamard_exact() -> None:
     """Verify OpenQASM Virtual-Z frame update (ry(pi/2); rz(pi/2); rx(pi/2) -> |0>) & H*H = I."""
     params = NVParameters(t1_us=1e6, t2_star_us=1e5, t2_echo_us=1e6, init_polarization=1.0)
     cal = HardwareCalibration(rabi_freq_mhz=10.0, tick_ns=1.0)
-    hal = VinQPUHAL(driver=DigitalTwinDriver(params=params, dt_us=0.001), calibration=cal)
+    hal = VietQPUHAL(driver=DigitalTwinDriver(params=params, dt_us=0.001), calibration=cal)
 
     qasm_vz = """
     OPENQASM 2.0;
@@ -178,12 +178,12 @@ def test_stage1_gerber_archives_and_smt_files_valid() -> None:
     import zipfile
 
     pcb_dir = ROOT / "hardware" / "pcb"
-    omega_zip = pcb_dir / "VinQPU_G1_OmegaAntenna_v0.1_Gerber.zip"
-    tia_zip = pcb_dir / "VinQPU_G1_PhotoTIA_v0.1_Gerber.zip"
+    omega_zip = pcb_dir / "VietQPU_G1_OmegaAntenna_v0.1_Gerber.zip"
+    tia_zip = pcb_dir / "VietQPU_G1_PhotoTIA_v0.1_Gerber.zip"
     assert omega_zip.is_file(), "Missing Omega Antenna Gerber ZIP"
     assert tia_zip.is_file(), "Missing PhotoTIA Gerber ZIP"
-    assert (pcb_dir / "VinQPU_G1_PhotoTIA_v0.1_BOM.csv").is_file()
-    assert (pcb_dir / "VinQPU_G1_PhotoTIA_v0.1_CPL.csv").is_file()
+    assert (pcb_dir / "VietQPU_G1_PhotoTIA_v0.1_BOM.csv").is_file()
+    assert (pcb_dir / "VietQPU_G1_PhotoTIA_v0.1_CPL.csv").is_file()
 
     required_exts = {".GTL", ".GBL", ".GTS", ".GBS", ".GTO", ".GKO", ".DRL"}
     for zpath in (omega_zip, tia_zip):

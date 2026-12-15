@@ -1,5 +1,5 @@
 # ==============================================================================
-# VinQPU-OpenControl — Strict Public GitHub Safety .gitignore
+# VietQPU-OpenControl — Strict Public GitHub Safety .gitignore
 # Prevents internal grant drafts, governance prompts, and private strategy files
 # from EVER being accidentally committed to a public GitHub repository.
 # ==============================================================================
@@ -8,11 +8,12 @@
 grants/
 private_research/
 AGENTS.md
-docs/01_VINQPU_MASTER_ARCHITECTURE.md
+docs/01_VIETQPU_MASTER_ARCHITECTURE.md
 docs/02_FUNDING_LADDER_ZERO_OOP.md
 docs/03_STAGE1_RFQ_AND_BOM_HCMC.md
-docs/04_VINQPU_V02_MASTER_ROADMAP_AND_ECOSYSTEM_FUNDING.md
+docs/04_VIETQPU_V02_MASTER_ROADMAP_AND_ECOSYSTEM_FUNDING.md
 docs/05_HCMC_CONTRACTOR_HANDOFF_PRIVATE.md
+docs/0[1-9]_*.md
 
 # Local secrets, credentials, quotes & vendor invoices
 *.env

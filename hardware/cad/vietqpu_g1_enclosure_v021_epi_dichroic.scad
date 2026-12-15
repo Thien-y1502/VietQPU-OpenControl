@@ -1,4 +1,4 @@
-// VinQPU v0.2.1 — Epi-Fluorescence Dichroic Optical & Microwave Enclosure (Stage 1 -> Stage 3 Scalable)
+// VietQPU v0.2.1 — Epi-Fluorescence Dichroic Optical & Microwave Enclosure (Stage 1 -> Stage 3 Scalable)
 // Units: mm. Fabricate in matte-black SLA (prototype) or black-anodized 6061 Aluminum (non-magnetic!).
 // ALL FASTENERS MUST BE NON-MAGNETIC BRASS OR NYLON M3!
 //

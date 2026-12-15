@@ -1,4 +1,4 @@
-"""VinQPU v0.2 4-Layer 1.6 mm Omega Antenna Gerber Generator + Dual PCB & 90-Deg Optics Preview.
+"""VietQPU v0.2 4-Layer 1.6 mm Omega Antenna Gerber Generator + Dual PCB & 90-Deg Optics Preview.
 
 Upgrades Stage 1 Omega Antenna PCB from v0.1 (0.8 mm 2-layer) to v0.2 (standard 1.6 mm
 4-layer JLC04161H-7628 / PCBWay 4L stackup):
@@ -24,7 +24,7 @@ from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from hardware.cad.vinqpu_g1_enclosure_v02 import write_v02_cad_artifacts
+from hardware.cad.vietqpu_g1_enclosure_v02 import write_v02_cad_artifacts
 from hardware.pcb.generate_stage1_gerbers import (
     ExcellonDrill,
     GerberLayer,
@@ -117,7 +117,7 @@ def build_omega_v02_4layer_board(out_dir: Path) -> dict:
     _add_silk_box(gto, 34.8, 9.8, 39.5, 20.2, 0.18)
 
     fab_readme = (
-        "VinQPU-G1-OmegaAntenna-v0.2 (4-Layer, Standard 1.6 mm FR4) Fabrication Notes\n"
+        "VietQPU-G1-OmegaAntenna-v0.2 (4-Layer, Standard 1.6 mm FR4) Fabrication Notes\n"
         "============================================================================\n"
         "- Dimensions: 40.0 x 30.0 mm, 4 Layers (GTL, GL2, GL3, GBL)\n"
         "- Stackup: Standard 1.6 mm 4-Layer FR4 (JLCPCB JLC04161H-7628 / PCBWay Standard 4L)\n"
@@ -127,17 +127,17 @@ def build_omega_v02_4layer_board(out_dir: Path) -> dict:
         "- Center 1.0 mm hole at (20.0, 15.35) + aligned 4x4 mm GND keepout on L2/L3/L4.\n"
     )
 
-    zip_path = out_dir / "VinQPU_G1_OmegaAntenna_v0.2_4L_1.6mm_Gerber.zip"
+    zip_path = out_dir / "VietQPU_G1_OmegaAntenna_v0.2_4L_1.6mm_Gerber.zip"
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("VinQPU_OmegaV02.GTL", gtl.render())
-        zf.writestr("VinQPU_OmegaV02.GL2", gl2.render())
-        zf.writestr("VinQPU_OmegaV02.GL3", gl3.render())
-        zf.writestr("VinQPU_OmegaV02.GBL", gbl.render())
-        zf.writestr("VinQPU_OmegaV02.GTS", gts.render())
-        zf.writestr("VinQPU_OmegaV02.GBS", gbs.render())
-        zf.writestr("VinQPU_OmegaV02.GTO", gto.render())
-        zf.writestr("VinQPU_OmegaV02.GKO", gko.render())
-        zf.writestr("VinQPU_OmegaV02.DRL", drl.render())
+        zf.writestr("VietQPU_OmegaV02.GTL", gtl.render())
+        zf.writestr("VietQPU_OmegaV02.GL2", gl2.render())
+        zf.writestr("VietQPU_OmegaV02.GL3", gl3.render())
+        zf.writestr("VietQPU_OmegaV02.GBL", gbl.render())
+        zf.writestr("VietQPU_OmegaV02.GTS", gts.render())
+        zf.writestr("VietQPU_OmegaV02.GBS", gbs.render())
+        zf.writestr("VietQPU_OmegaV02.GTO", gto.render())
+        zf.writestr("VietQPU_OmegaV02.GKO", gko.render())
+        zf.writestr("VietQPU_OmegaV02.DRL", drl.render())
         zf.writestr("README_FAB.txt", fab_readme)
 
     return {
@@ -223,7 +223,7 @@ def main() -> None:
     plt.rcParams.update({"font.family": "serif", "font.serif": ["STIXGeneral", "DejaVu Serif"]})
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 5.4), layout="constrained")
     fig.suptitle(
-        "VinQPU Stage 1 v0.2 — First-Pass Zero-Defect Hardware Upgrade (4L 1.6mm 50Ω PCB + 90° Zero-Autofluorescence Optics)",
+        "VietQPU Stage 1 v0.2 — First-Pass Zero-Defect Hardware Upgrade (4L 1.6mm 50Ω PCB + 90° Zero-Autofluorescence Optics)",
         fontsize=10.3,
         fontweight="bold",
         color="#0F172A",

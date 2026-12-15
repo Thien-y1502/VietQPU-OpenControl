@@ -1,5 +1,5 @@
 {
-  "board_name": "VinQPU-G1-OmegaAntenna-v0.2-4L-1.6mm",
+  "board_name": "VietQPU-G1-OmegaAntenna-v0.2-4L-1.6mm",
   "board_size_mm": [
     40.0,
     30.0
@@ -21,7 +21,7 @@
     "HMC241 External Fast RF Switch (<10 ns, 337 Hz Lock-In chop + Stage 2 pulsed Rabi)",
     "Broadband RF PA (+23 dBm Stage 1 -> +33 dBm Stage 2)",
     "3 dB Fixed SMA Attenuator (protects PA from VSWR reflections)",
-    "VinQPU-G1-OmegaAntenna-v0.2 -> 50-Ohm 2W SMA Termination Load"
+    "VietQPU-G1-OmegaAntenna-v0.2 -> 50-Ohm 2W SMA Termination Load"
   ],
   "rf_b1_budgets": {
     "stage1_cw_odmr_broadband_23dbm": {

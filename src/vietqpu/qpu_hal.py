@@ -1,4 +1,4 @@
-"""VinQPU Hardware Abstraction Layer (QPU-HAL) & OpenQASM-to-Pulse Compiler.
+"""VietQPU Hardware Abstraction Layer (QPU-HAL) & OpenQASM-to-Pulse Compiler.
 
 Clean open boundary decoupling external Cloud/OS/Algorithm stacks from
 low-level microwave pulse control and physical NV-diamond hardware.
@@ -57,7 +57,7 @@ class DigitalTwinDriver:
     """Exact Lindblad Digital Twin backend (Stage 0 verification)."""
 
     hardware_executed: bool = False
-    backend_name: str = "vinqpu_lindblad_twin_v0"
+    backend_name: str = "vietqpu_lindblad_twin_v0"
 
     def __init__(self, params: NVParameters | None = None, dt_us: float = 0.002) -> None:
         self.params = params if params is not None else NVParameters()
@@ -183,7 +183,7 @@ def compile_gates_to_pulses(
         elif name == "measure":
             break
         else:
-            raise ValueError(f"Unsupported single-qubit gate in VinQPU Stage 0-2 HAL: '{op.name}'")
+            raise ValueError(f"Unsupported single-qubit gate in VietQPU Stage 0-2 HAL: '{op.name}'")
 
     return pulses
 
@@ -227,8 +227,8 @@ def parse_openqasm_1q(qasm_source: str) -> list[GateOp]:
     return ops
 
 
-class VinQPUHAL:
-    """Unified Cloud/OS Hardware Abstraction Interface for VinQPU."""
+class VietQPUHAL:
+    """Unified Cloud/OS Hardware Abstraction Interface for VietQPU."""
 
     def __init__(
         self,
@@ -251,7 +251,7 @@ class VinQPUHAL:
         result = self.driver.execute_pulses(pulses, shots=shots, seed=seed)
         total_mw_ns = sum(p.duration_us * 1000.0 for p in pulses)
         return {
-            "schema_version": "vinqpu-hal-v0.1",
+            "schema_version": "vietqpu-hal-v0.1",
             "hardware_executed": bool(result["hardware_executed"]),
             "backend_name": str(result["backend_name"]),
             "calibration": asdict(self.calibration),

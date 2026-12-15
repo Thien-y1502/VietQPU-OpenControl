@@ -1,10 +1,10 @@
-"""VinQPU Deterministic Pulse Sequencer Firmware (RP2040 / Raspberry Pi Pico).
+"""VietQPU Deterministic Pulse Sequencer Firmware (RP2040 / Raspberry Pi Pico).
 
 Designed to run on MicroPython (RP2040 @ 125 MHz -> 8.0 ns hardware PIO clock tick)
 with a pure-Python host-side timing validator so pulse schedules and safety
 interlocks can be verified offline in Stage 0 before flashing physical hardware.
 
-Pin Map (VinQPU-Core v0.1 / v1.0):
+Pin Map (VietQPU-Core v0.1 / v1.0):
     GP2  : LASER_MOD_TTL  (active HIGH -> 520 nm diode fast current shunt driver)
     GP3  : MW_SW_TTL      (active HIGH -> HMC241 RF switch ON)
     GP4  : LOCKIN_REF_OUT (337 Hz reference square wave for PC/ADC lock-in)
@@ -106,7 +106,7 @@ try:
     import sys
 
     @rp2.asm_pio(out_init=(rp2.PIO.OUT_LOW,) * 4, out_shiftdir=rp2.PIO.SHIFT_RIGHT)
-    def _vinqpu_pulse_sm():
+    def _vietqpu_pulse_sm():
         # Protocol per frame pushed to TX FIFO:
         #   word 0: 4-bit pin mask (GP2..GP5)
         #   word 1: (delay_ticks - 3) overhead-compensated cycle count
@@ -122,7 +122,7 @@ try:
     def run_pico_serial_daemon() -> None:
         """USB-Serial command loop on physical RP2040 hardware."""
         interlock_pin = machine.Pin(6, machine.Pin.IN, machine.Pin.PULL_UP)
-        sm = rp2.StateMachine(0, _vinqpu_pulse_sm, freq=RP2040_SYS_CLOCK_HZ, out_base=machine.Pin(2))
+        sm = rp2.StateMachine(0, _vietqpu_pulse_sm, freq=RP2040_SYS_CLOCK_HZ, out_base=machine.Pin(2))
         sm.active(1)
 
         while True:
@@ -134,7 +134,7 @@ try:
                 cmd = req.get("cmd", "")
                 lid_closed = interlock_pin.value() == 0
                 if cmd == "PING":
-                    resp = {"ok": True, "device": "VinQPU-RP2040-PIO", "tick_ns": PIO_TICK_NS}
+                    resp = {"ok": True, "device": "VietQPU-RP2040-PIO", "tick_ns": PIO_TICK_NS}
                 elif cmd == "SAFETY_CHECK":
                     resp = {"ok": True, "lid_closed": lid_closed}
                 elif cmd == "RUN_RABI_FRAME":
