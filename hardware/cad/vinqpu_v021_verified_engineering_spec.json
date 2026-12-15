@@ -1,0 +1,75 @@
+{
+  "release": "VinQPU-v0.2.1-ZeroRework",
+  "pcb_surface_finish": "OSP or Immersion Silver (STRICTLY NO ENIG / NO NICKEL)",
+  "fasteners_near_diamond": "Non-Magnetic Brass or Nylon/PEEK M3 only",
+  "optical_axis_mm": {
+    "x": 65.0,
+    "z": 32.0
+  },
+  "pcb_mount_origin_mm": {
+    "x_min": 43.0,
+    "x_max": 83.0,
+    "y": 88.0,
+    "z_min": 16.65,
+    "z_max": 46.65
+  },
+  "magnet_lead_screw_mm": {
+    "wall": "+X",
+    "y": 105.0,
+    "z": 32.0,
+    "sma_clearance_mm": 17.0
+  },
+  "rosa_inductance_and_pimatch": {
+    "l_loop_nh": 3.317,
+    "cap_esl_nh": 0.55,
+    "l_total_nh": 3.867,
+    "x_loop_at_f0_ohm": 59.81,
+    "c_series_exact_pf": 0.795,
+    "cap_srf_ghz": 7.61
+  },
+  "s11_unmatched": {
+    "s11_at_287_db": -5.83,
+    "worst_s11_275_300_db": -5.55,
+    "coupled_power_at_287_pct": 73.9,
+    "atp04_pass_s11_le_minus10db": false
+  },
+  "s11_matched_cs_0p82pf": {
+    "s11_at_287_db": -33.23,
+    "worst_s11_275_300_db": -21.8,
+    "coupled_power_at_287_pct": 99.95,
+    "atp04_pass_s11_le_minus10db": true
+  },
+  "epi_dichroic_optical_budget": {
+    "architecture": "v0.2.1 Epi-Fluorescence Dichroic (567 nm LP) + NA=0.65 Aspheric + Dielectric LP650 OD6 + Rear Beam Dump",
+    "total_green_rejection_od": 8.87,
+    "empty_holder_tia_v": 0.5021,
+    "nv_diamond_red_power_uw": 6.84,
+    "nv_diamond_photocurrent_ua": 3.078,
+    "nv_diamond_tia_v": 1.949,
+    "rail_saturated_5v": false,
+    "effective_odmr_contrast_pct": 4.993,
+    "contrast_retention_ratio": 0.99853,
+    "stage3_single_nv_upgradable": true,
+    "verdict": "PASS_OD8_LINEAR_AND_STAGE3_SCALABLE"
+  },
+  "rf_b1_budgets": {
+    "stage1_cw_odmr_23dbm": {
+      "power_dbm": 23.0,
+      "power_w": 0.1995,
+      "resonator_q": 1.0,
+      "i_peak_ma": 89.34,
+      "b1_peak_gauss": 0.4881,
+      "f_rabi_mhz": 0.967,
+      "t_pi_ns": 516.8
+    },
+    "stage2_pulsed_dsrr_q35_30dbm": {
+      "power_dbm": 30.0,
+      "power_w": 1.0,
+      "resonator_q": 35.0,
+      "i_peak_ma": 1183.22,
+      "b1_peak_gauss": 6.4647,
+      "f_rabi_mhz": 12.814,
+      "t_pi_ns": 39.0
+    }
+  }
+}

@@ -25,6 +25,12 @@ from .nv_physics_twin import (
 )
 
 from .qhal_v1_bridge import VinQPUQHALv1Adapter
+from .rf_em_verifier import (
+    compute_epi_dichroic_optical_budget,
+    compute_omega_loop_inductance_nh,
+    simulate_antenna_s11_sweep,
+    solve_series_matching_cap_pf,
+)
 from .tia_spice_verifier import TIAConfig, sweep_tia_corners, verify_tia_stability_and_noise
 
 __all__ = [
@@ -39,13 +45,17 @@ __all__ = [
     "TIAConfig",
     "VinQPUQHALv1Adapter",
     "build_static_hamiltonian_mhz",
+    "compute_epi_dichroic_optical_budget",
     "compute_nv_transition_frequencies_mhz",
+    "compute_omega_loop_inductance_nh",
     "demodulate_lockin",
+    "simulate_antenna_s11_sweep",
     "simulate_cw_odmr",
     "simulate_hahn_echo",
     "simulate_rabi",
     "simulate_ramsey",
     "solve_qubit_lindblad",
+    "solve_series_matching_cap_pf",
     "sweep_tia_corners",
     "synthesize_noisy_photodiode_stream",
     "verify_tia_stability_and_noise",
