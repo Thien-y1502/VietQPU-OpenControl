@@ -1,0 +1,55 @@
+{
+  "board_name": "VinQPU-G1-OmegaAntenna-v0.2-4L-1.6mm",
+  "board_size_mm": [
+    40.0,
+    30.0
+  ],
+  "layers": 4,
+  "stackup": "Standard 1.6 mm 4-Layer FR4 (JLC04161H-7628 / PCBWay 4L): L1=RF Signal, L2=Solid RF GND, L3=Shield GND, L4=SMA Bottom GND",
+  "total_thickness_mm": 1.6,
+  "l1_l2_prepreg_mm": 0.2104,
+  "dielectric_constant_er": 4.4,
+  "feed_microstrip_width_mm": 0.405,
+  "calculated_z0_ohms": 50.0,
+  "sma_connector_fit": "Standard 1.6 mm edge-launch SMA Female (zero slot wobble!)",
+  "center_freq_ghz": 2.87,
+  "omega_loop_inner_diameter_mm": 1.9,
+  "omega_loop_trace_width_mm": 0.4,
+  "external_rf_chain_v02": [
+    "ADF4351 (Continuous CW PLL-locked \u2014 NEVER toggle RF_EN for lock-in!)",
+    "3.0 GHz SMA Low-Pass Filter (kills 2nd/3rd harmonics)",
+    "HMC241 External Fast RF Switch (<10 ns, 337 Hz Lock-In chop + Stage 2 pulsed Rabi)",
+    "Broadband RF PA (+23 dBm Stage 1 -> +33 dBm Stage 2)",
+    "3 dB Fixed SMA Attenuator (protects PA from VSWR reflections)",
+    "VinQPU-G1-OmegaAntenna-v0.2 -> 50-Ohm 2W SMA Termination Load"
+  ],
+  "rf_b1_budgets": {
+    "stage1_cw_odmr_broadband_23dbm": {
+      "power_dbm": 23.0,
+      "power_w": 0.1995,
+      "resonator_q": 1.0,
+      "i_peak_ma": 89.34,
+      "b1_peak_gauss": 0.4881,
+      "f_rabi_mhz": 0.967,
+      "t_pi_ns": 516.8
+    },
+    "stage2_pulsed_broadband_33dbm_2w": {
+      "power_dbm": 33.0,
+      "power_w": 1.9953,
+      "resonator_q": 1.0,
+      "i_peak_ma": 282.51,
+      "b1_peak_gauss": 1.5435,
+      "f_rabi_mhz": 3.059,
+      "t_pi_ns": 163.4
+    },
+    "stage2_pulsed_dsrr_q35_30dbm_1w": {
+      "power_dbm": 30.0,
+      "power_w": 1.0,
+      "resonator_q": 35.0,
+      "i_peak_ma": 1183.22,
+      "b1_peak_gauss": 6.4647,
+      "f_rabi_mhz": 12.814,
+      "t_pi_ns": 39.0
+    }
+  }
+}

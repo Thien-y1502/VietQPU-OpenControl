@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/License-Apache--2.0%20%2F%20CERN--OHL--P-blue.svg)](LICENSE)
 [![Physics](https://img.shields.io/badge/Physics-Room--Temp%20300K%20NV%20Diamond-0072B2.svg)](#why-vinqpu)
-[![Status](https://img.shields.io/badge/Stage%200-Verified%20(9%2F9%20Tests%20PASS)-009E73.svg)](#quickstart-stage-0-verification)
+[![Status](https://img.shields.io/badge/Stage%200%20v0.2-Verified%20(15%2F15%20Tests%20PASS)-009E73.svg)](#quickstart-stage-0-verification)
 
 > **Mission:** Engineer a genuinely physical, open-control, room-temperature **Nitrogen-Vacancy ($\text{NV}^-$) diamond quantum processor and quantum magnetometer** using a modular fabless hardware pipeline — starting from a sub-\$1,000 CW-ODMR tabletop enclosure (Stage 1) and scaling systematically to a **programmable 1-qubit pulsed Cloud QPU (Stage 2)**, **2–5 qubit single-NV entangled QPU (Stage 3)**, and **10–30 qubit multi-node room-temperature clusters (Stage 4)**.
 
@@ -69,9 +69,11 @@ VinQPU-OpenControl/
 
 ---
 
-## Ready-to-Fabricate Stage 1 PCBs (Gerber RS-274X + SMT BOM/CPL)
+## Ready-to-Fabricate Stage 1 v0.2 Hardware (4L 1.6 mm 50 Ω PCB + 90° Optics + Bode-Verified TIA)
 
-Both Stage 1 custom PCBs are included as ready-to-upload **Gerber RS-274X + Excellon Drill ZIP** packages verified for standard 2-layer fabrication (`0.8 mm` FR4 for the 50-Ohm Omega antenna; `1.6 mm` FR4 for the guarded Photodiode TIA):
+**v0.2 Zero-Defect Upgrade:** Eliminates straight-through green-laser autofluorescence via a **90° orthogonal collection enclosure + conical Beam Dump + Dielectric LP650 (OD6)**, upgrades the microwave antenna to a **standard 1.6 mm 4-layer stackup (`0.375 mm` 50 Ω feed matching standard 1.6 mm edge-launch SMAs)**, verifies `OPA350UA`/`OPA380AID` TIA **Bode Phase Margin ≥ 65°** across `C_D = 30–100 pF`, and exposes a native **`qosys.qhal.v1`** OpenQASM 3.0 protocol adapter (`src/vinqpu/qhal_v1_bridge.py`).
+
+![VinQPU Stage 1 v0.2 4-Layer PCB & 90-Degree Optics Preview](hardware/pcb/stage1_v02_pcb_and_optics_preview.png)
 
 ![VinQPU Stage 1 PCB Fabrication Preview](hardware/pcb/stage1_pcb_fabrication_preview.png)
 

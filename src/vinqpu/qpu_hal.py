@@ -207,7 +207,7 @@ def parse_openqasm_1q(qasm_source: str) -> list[GateOp]:
             continue
         if line.endswith(";"):
             line = line[:-1].strip()
-        if line.startswith("measure"):
+        if line.startswith("measure") or "= measure " in line:
             ops.append(GateOp(name="measure"))
             continue
         match_param = re.match(r"^([a-zA-Z]+)\(([^)]+)\)\s+\S+$", line)
