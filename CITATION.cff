@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use VietQPU-OpenControl hardware designs, Stage 0 Lindblad twin, or RP2040 pulse-control firmware, please cite this repository."
+type: software
+title: "VietQPU-OpenControl: Open-Architecture Room-Temperature Diamond NV-Center QPU"
+version: "0.2.1"
+license: Apache-2.0
+license-url: "https://github.com/Thien-y1502/VietQPU-OpenControl/blob/main/LICENSE"
+repository-code: "https://github.com/Thien-y1502/VietQPU-OpenControl"
+url: "https://buiphihung.vercel.app/en/projects/vinqpu"
+authors:
+  - family-names: "Bui"
+    given-names: "Phi Hung"
+    orcid: "https://orcid.org/0009-0002-0292-1017"
+    affiliation: "Posts and Telecommunications Institute of Technology (PTIT), Ho Chi Minh City, Vietnam"
+keywords:
+  - quantum-hardware
+  - nv-center
+  - diamond-quantum
+  - odmr
+  - open-hardware
+  - rp2040
